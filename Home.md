@@ -24,3 +24,8 @@ of scrapes with large number of pages remarkably.
 from different pages after all requestes are done. We can use `Group` feature to bundle different requests into a group.
 and these responses of requests will be bundled.Then you can process these response together easily.
 
++ Data clean
+
+&ensp;&ensp; Most datas that we pull from webpages are always half-baked for different causes. So, we often should do lots 
+of works to clean, reorgnized or complement the origin datas. `Pider` framework with a Data-Clean Model - `ActiveCarbon Model` 
+can release you from cumbersome data cleaning taskes.
