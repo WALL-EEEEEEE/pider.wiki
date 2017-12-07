@@ -20,6 +20,7 @@ of scrapes with large number of pages remarkably.
 
 + **Group**
 
-&ensp;&ensp;
-
+&ensp;&ensp; Sometimes, we need to request more than one page to complete a scrape task at first, and process datas scraped 
+from different pages after all requestes are done. We can use ~Group~ feature to bundle different requests into a group.
+and these responses of requests will be bundled.Then you can process these response together easily.
 
