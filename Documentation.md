@@ -1,4 +1,4 @@
-### Motivation
+### Introduction 
 
 &ensp;&ensp;&ensp;&ensp; Pider aims to craft a elegant and useful spider framework by PHP programming language. 
 
