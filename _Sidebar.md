@@ -1,5 +1,5 @@
-# Introduction
+# Documentation
 
-# Basic Usage
+### [Motivation](https://github.com/duanqiaobb/pider/wiki/Documentation)
 
 

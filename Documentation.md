@@ -1,4 +1,6 @@
-&ensp;&ensp;&ensp;&ensp; Pider aims to craft a elegant and usefull spider framework by PHP programming language. 
+### Motivation
+
+&ensp;&ensp;&ensp;&ensp; Pider aims to craft a elegant and useful spider framework by PHP programming language. 
 
 ### Features
 
@@ -27,3 +29,4 @@ and these responses of requests will be bundled.Then you can process these respo
 &ensp;&ensp; Most datas that we pull from webpages are always half-baked for different causes. So, we often should do lots 
 of works to clean, reorgnized or complement the origin datas. `Pider` framework with a Data-Clean Model - `ActiveCarbon Model` 
 can release you from cumbersome data cleaning taskes.
+
