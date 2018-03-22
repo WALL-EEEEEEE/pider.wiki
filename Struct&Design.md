@@ -1,3 +1,9 @@
 ## Architecture
-![Architecture](images/Architecture.png)
 
+#### Core
+
+![Pider](images/Architecture-Pider.png)
+
+#### ActivedCarbon Component
+
+![ActivedCarbon](images/Architecture-ActivedCarbon.png)
