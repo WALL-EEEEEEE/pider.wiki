@@ -1,5 +1,5 @@
 ## Basic Example 
-&ensp;&ensp;&ensp;&ensp; The most basic senario for spider is requesting a html page or interface that returns json/xml  as response. Pider supply a greate convient way to make it.
+&ensp;&ensp;&ensp;&ensp; The most basic senario for spider is requesting a html page or interface that returns json/xml  as response. `Pider` supplys a greate convient way to make it.
 
 ```php
 use Pider\Spider;
@@ -21,4 +21,28 @@ class BasicSpider extends Spider {
 }
 ```
 
+## Callbacks after requests
+&ensp;&ensp;&ensp;&ensp; The most import thing for a spider is to parse useful information from html or json/xml responses. `Pider` provides a callback mechanism for parsing pieces of  information after responses. The default callback is `parse` that must be implemented ina spider instance if not any other callbacks are defined, but you can define your own callback during creating a `Request` object.
+
+```php
+use Pider\Spider;
+use Pider\Http\Response;
+use Pider\Http\Request;
+class GeneralistAttachSpider extends Spider {
+    protected $domain = ['www.jd.com'];
+    protected $start_urls = ['https://item.jd.com/16793643085.html'];
+    public function parse(Response $response) {
+        $request = new Request([
+        'base_uri'=>'https://p.3.cn/prices/mgets?callback=jQuery5925702&type=1&skuIds=J_2286746'],
+         function($response) {
+            $this->parse_price($response);
+        });
+        $request->attachment = ['test','test2'];
+        return $request;
+    }
+    public function parse_price(Response $response) {
+        var_dump($response->attachment);
+    }
+}
+```
 
