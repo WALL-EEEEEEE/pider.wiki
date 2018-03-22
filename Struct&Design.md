@@ -1,3 +1,4 @@
-## Structure
-![architecture]()
+## Architecture
+
+![Architecture](images/Architecture.png)
 
