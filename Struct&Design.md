@@ -1,4 +1,3 @@
-## Inspiration
-
 ## Structure
+![architecture]()
 
