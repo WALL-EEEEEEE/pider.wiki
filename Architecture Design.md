@@ -8,19 +8,18 @@
 
 ##### Spiders
 
-&ensp;&ensp;&ensp;&ensp; The Spiders is responsible for providing an interface [Spider]()for programmer to customize their crawlers under different senarios.
+&ensp;&ensp;&ensp;&ensp; The Spiders is responsible for providing an interface [Spider]() for programmer to customize their crawlers under different senarios.
 
 ##### Kernel
 
-&ensp;&ensp;&ensp;&ensp; 
+&ensp;&ensp;&ensp;&ensp; The 
 
-&ensp;&ensp;&ensp;&ensp; 
 
 #### Components
 
 ##### ActivedCarbon
 
-&ensp;&ensp;&ensp;&ensp; 
+&ensp;&ensp;&ensp;&ensp; [ActievedCarbon]() component is little same as [Item](https://docs.scrapy.org/en/latest/topics/items.html) and [ItemPipeline](https://docs.scrapy.org/en/latest/topics/item-pipeline.html) , but it supplys more functionalities.   
 
 
 ![ActivedCarbon](images/Architecture-ActivedCarbon.png)
