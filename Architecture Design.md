@@ -1,6 +1,6 @@
 ## Architecture
 
-####1. Core
+#### 1. Core
 
 &ensp;&ensp;&ensp;&ensp;The following diagram shows an overview of how pider interacts with different components and an outline of data flow that takes place inside the framework.
 
@@ -15,7 +15,7 @@
 &ensp;&ensp;&ensp;&ensp; The [Kernel]() is responsible for controlling the data flow between all of components and modules , and triggering events when certain actions occur.
 
 
-####2. Components
+#### 2. Components
 
 ###### ActivedCarbon
 
