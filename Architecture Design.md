@@ -28,6 +28,56 @@ As shown in above prototype, `ActivedCarbon` has a lot of `Pore`s which supply v
 + Pore
 
 &ensp;&ensp;&ensp;&ensp; `Pore` can be regarded as a container that holds a collection of 
-`ETL` handlers, which act data transformation, data filter, data assimilation.
+`ETL` handlers, which act data transformation (`Reaction`), data filter(`Filter`), data assimilation(`Absorber`).
 
++ `Reaction`
+
+&ensp;&ensp;&ensp;&ensp; `Reaction` does transform operation on data.
+
+> A `Reaction` Example
+
+```php
+class GrapeWineColorPore extends Pore {
+    
+    protected function selfFeatures():array {
+       $WineColorPropertyExist = new Throttle(function($data) {
+            $subdata = [];
+            foreach($data as $p_name => $p_value ) {
+                if (preg_match('/颜色/i',$p_name)) {
+                    $subdata[$p_name] = $p_value;
+                }
+            }
+            return $subdata;
+        });
+
+        $GragulateReaction = new class($WineColorPropertyExist) extends Reaction {
+            public function react(array $data,Pore $pore):array {
+                $clean_data = [];
+                if (count($data) == 0) {
+                    $clean_data['color_ch'] = '';
+                    $clean_data['color_en'] = '';
+                } else if (count($data) == 1){
+                    foreach($data as $key => $value) {
+                        $clean_data['color_ch']  = $value;
+                        $clean_data['color_en']  = '';
+                    }
+                } else {
+                }
+                return $clean_data;
+            }
+        };
+        return ['reaction'=>[$GragulateReaction],'filter'=>[],'absorber'=>[]];
+    }
+}
+
+```
+
+
++ `Absorber`
+
+&ensp;&ensp;&ensp;&ensp;
+
++ `Filter`
+
+&ensp;&ensp;&ensp;&ensp;
 
