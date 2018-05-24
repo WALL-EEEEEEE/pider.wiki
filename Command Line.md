@@ -2,7 +2,7 @@
 
 &ensp;&ensp;&ensp;&ensp; `Command Line` in `Pider` is still very crude. And it still has a long way to go.
 
-> All command line tools are available in `src/bin` floder. To use it conviently, you can link them to your project root.(`ln -sf src/bin ./`)
+<span>All command line tools are available in `src/bin` floder. To use it conviently, you can link them to your project root.(`ln -sf src/bin ./`)</span>
 
 ```shell
 
@@ -15,7 +15,7 @@ drwxrwxrwx 18 root root 4096 May 11 06:42 ..
 -rwxrwxrwx  1 root root   80 Apr 19 11:41 piderd
 ```
 
-### pider
+### 1. pider
 &ensp;&ensp;&ensp;&ensp; `pider` command under `src/bin` is used to manage and run `Spider`(for data-crawle) or `Digest` (for data-process).
 
 ```shell
@@ -43,5 +43,5 @@ pider [option] [classname]
 ./pider --digest  *.php(path of your digest instance class)
 ```
 
-### piderd
+### 2. piderd
 &ensp;&ensp;&ensp;&ensp; Command `pider` is available for distributed management.
