@@ -15,3 +15,12 @@
 + Abundant terminal interaction support
 + Abundant webui ineraction support
 + Remote control and shedule
+
+### Thanks
+&ensp;&ensp;&ensp;&ensp;The design and implements of `Pider` framework derived from many open source framework.I want to offer my admiration and thanks to them at here(included but not limited):
+
++ [scrapy](https://github.com/scrapy/scrapy)
++ [scrapyd](https://github.com/scrapy/scrapyd)
++ [faker-useragent](https://github.com/hellysmile/fake-useragent)
++ [Rcrawler](https://github.com/salimk/Rcrawler)
+
