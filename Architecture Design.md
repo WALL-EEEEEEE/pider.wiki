@@ -6,20 +6,28 @@
 
 ![Pider](images/Architecture-Pider.png)
 
-##### Spiders
+###### Spiders
 
 &ensp;&ensp;&ensp;&ensp; The Spiders is responsible for providing an interface [Spider]() for programmer to customize their crawlers under different senarios.
 
-##### Kernel
+###### Kernel
 
 &ensp;&ensp;&ensp;&ensp; The [Kernel]() is responsible for controlling the data flow between all of components and modules , and triggering events when certain actions occur.
 
 
 #### Components
 
-##### ActivedCarbon
+###### ActivedCarbon
 
-&ensp;&ensp;&ensp;&ensp; [ActievedCarbon]() component is little same as [Item](https://docs.scrapy.org/en/latest/topics/items.html) and [ItemPipeline](https://docs.scrapy.org/en/latest/topics/item-pipeline.html) in [Scrapy](https://docs.scrapy.org/en/latest/), but it supplys more functionalities.It finally purposes to offer a complete mechanism for data cleaning. 
+&ensp;&ensp;&ensp;&ensp; [ActievedCarbon]() component is little same as [Item](https://docs.scrapy.org/en/latest/topics/items.html) and [ItemPipeline](https://docs.scrapy.org/en/latest/topics/item-pipeline.html) in [Scrapy](https://docs.scrapy.org/en/latest/), but it supplies more functionalities.It finally purposes to offer a complete mechanism for data cleaning. 
 
 ![ActivedCarbon](images/Architecture-ActivedCarbon.png)
+
+As shown in above prototype, `ActivedCarbon` has a lot of `Pore`s which supply variety `ETL` operation method.
+
++ Pore
+
+&ensp;&ensp;&ensp;&ensp; `Pore` can be regarded as a container that holds a collection of 
+`ETL` handlers, which act data transformation, data filter, data assimilation.
+
 
