@@ -11,6 +11,35 @@
 
 &ensp;&ensp;&ensp;&ensp;From the compact diagram above, Several `Pore`s are associated to an `ActivedCarbon` as a sole dataclean stuff. Like wise,  a `Pore` can be apportioned into three parts, `Absorber`, `Filter`, `Reaction` , each of which acts as precedure of `Transformation` in `ETL`. Furthermore, either `Rule` or `Throttle` is attached into procedures for filtering.
 
+&ensp;&ensp;&ensp;&ensp;To introduce it more intelligiblly, We make a full example. First, we supposed that there some book data collected from internet.
+
+```php
+$books = [
+    [ 
+        'name'=>'Harry Potter and the Sorcerer\'s Stone',
+        'author'=> 'Jack Thorne, John Tiffany, J.K. Rowling',
+        'price' => '177.40 RMB'
+    ],
+    [
+        'Harry Potter and the Cursed Child – Parts I & II',
+        'author'=> 'Jack Thorne, John Tiffany, J.K. Rowling',
+        'price' => '169.00 RMB'
+    ],
+    [
+        'name'=>'Disney Princess Snow White',
+        'author'=>'Kathryn Harper',
+        'price' => '62.00 RMB'
+    ],
+    [
+        'name'=>Shortest History of Europe',
+        'author'=>'John Hirst',
+        'price'=> '119.00 RMB'
+    ]
+];
+```
+&ensp;&ensp;&ensp;&ensp;As we can see, there are some peices of book information, each info has three properties, `name`, `author` and `price`. Now, we are dispatched to process it.
+
+
 ### Rule
 &ensp;&ensp;&ensp;&ensp; `Rule` defines  a series of basic rules hold by precedures.`Rule` accepts a `Callback function` as parameter, which must returns a bool value ;
 
@@ -28,7 +57,7 @@ $rule = new Rule(function() {
 use Pider\Prepost\Data\Rule;
 $books = [
     [ 
-        'name'=>'Harry Potter and the Sorcerer's Stone',
+        'name'=>'Harry Potter and the Sorcerer\'s Stone',
         'author'=> 'Jack Thorne, John Tiffany, J.K. Rowling',
         'price' => '177.40 RMB'
     ],
@@ -50,7 +79,11 @@ $books = [
 ];
 
 $BookCategoryFilter = new Rule(function($books) {
-        });
+        if ($books['name'] == 'Harry Potter and the Sorcerer\'s Stone') {
+           return false;
+        }
+        return true;
+     });
 ```
 
 ### Throttle
