@@ -5,7 +5,7 @@
 
 &ensp;&ensp;&ensp;&ensp;The following diagram describes essential parts of `ActviedCarbon` and an outlets of dataflow in it(flow is indexed by arrows).
 
-![ActivedCarbon-Model](images/Architecture-Pider.png)
+![ActivedCarbon-Model](images/ActivedCarbon-Model.png)
 
 ## Feature
 
