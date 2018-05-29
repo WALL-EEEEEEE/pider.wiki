@@ -106,9 +106,11 @@ class BookNameAbsorber extends Absorber {
         //your logic and array must be returned
     }
 }
+//use as a normal class
+$BooknameAbsorber = new BookNameAbsorber($rule);
 
-//define as a anonymouse class
-$BookNameAbsorber  = new class() extends Absorber {
+//define and use as an anonymouse class 
+$BookNameAbsorber  = new class($rule) extends Absorber {
     public function absorb(array $data, Pore $pore):array {
         //your logic and array must be returned
     }
@@ -118,8 +120,31 @@ $BookNameAbsorber  = new class() extends Absorber {
 + Create an `Absorber`
 
 ```php
+use Pider\Prepost\Data\Absorber;
+use Pider\Prepost\Data\Rule;
 
+$BookNameRule = new Rule(function($book) {
+        if ($book['name'] == 'Harry Potter and the Sorcerer\'s Stone') {
+           return true;
+        }
+        return false;
+     });
+//define as a normal class 
+class BookNameAbsorber extends Absorber {
+    public function absorb(array $data, Pore $pore):array {
+        return json_encode($data);
+    }
+}
+$BookNameAbsorber = new BookNameAbsorber($BookNameThrottle);
+//define and use as an anonnymouse class
+$BookNameAbsorber  = new class($rule) extends Absorber {
+    public function absorb(array $data, Pore $pore):array {
+        return json_encode($data);
+    }
+}
 ```
+&ensp;&ensp;&ensp;&ensp; `BookNameAbsorber`created above, will store info of book,name of which is `Harry Potter and the Sorcerer\'s Stone` in  `json` format.
+
 ### Reaction
 
 ### Filter
