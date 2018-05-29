@@ -56,17 +56,41 @@ $rule = new Rule(function() {
 ```php
 use Pider\Prepost\Data\Rule;
 
-$BookNameRule = new Rule(function($books) {
-        if ($books['name'] == 'Harry Potter and the Sorcerer\'s Stone') {
+$BookNameRule = new Rule(function($book) {
+        if ($book['name'] == 'Harry Potter and the Sorcerer\'s Stone') {
            return false;
         }
         return true;
      });
 ```
-&ensp;&ensp;&ensp;&ensp; Code above define a `Rule` that accept all book data except the book, name of which is `Harry Potter and the Sorcerer\'s Stone`.
+&ensp;&ensp;&ensp;&ensp; Code above, defines a `Rule` that accept all book data except the book, name of which is `Harry Potter and the Sorcerer\'s Stone`.
 
 ### Throttle
-&ensp;&ensp;&ensp;&ensp; `Throttle`
+&ensp;&ensp;&ensp;&ensp; `Throttle` is similar to `Rule`. The only distinct part between `Throttle` and `Rule` is that callback accepted by `Throttle` must return an array not a bool. It purposes to filter the specific properties to be processed.
+
++ Format
+
+```
+$throttle = new Throttle(function() {
+        //rules your defined, array must be returned
+        });
+
+```
+
++ Create a `Throttle`
+
+```php
+use Pider\Prepost\Data\Throttle;
+
+$BookNameThrottle = new Throttle(function($book) {
+        if ($books['name'] == 'Harry Potter and the Sorcerer\'s Stone') {
+            return [];
+        }
+        return ['name'=> $books['name']];
+});
+```
+&ensp;&ensp;&ensp;&ensp; From the code above, `BookNameThrottle` approve all book data, exclude the book name of which is `Harry Potter and the Sorcerer\'s Stone`, and return a subarray which only contains name property info.
+
 
 ### Absorber
 &ensp;&ensp;&enps;&ensp; `Absorber` furnishes a data sinking operation.For analyzing, some information should be deserted which may not match your requirements are also essential occasionally. You may want to filter and collect these data, then stored to somewhere, rather than just ditch them anyway.
