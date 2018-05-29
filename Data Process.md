@@ -11,7 +11,7 @@
 
 &ensp;&ensp;&ensp;&ensp;From the compact diagram above, Several `Pore`s are associated to an `ActivedCarbon` as a sole dataclean stuff. Like wise,  a `Pore` can be apportioned into three parts, `Absorber`, `Filter`, `Reaction` , each of which acts as precedure of `Transformation` in `ETL`. Furthermore, either `Rule` or `Throttle` is attached into procedures for filtering.
 
-&ensp;&ensp;&ensp;&ensp;To introduce it more intelligiblly, We make a full example. First, we supposed that there some book data collected from internet.
+&ensp;&ensp;&ensp;&ensp;To introduce it more intelligiblly, We make a full example. First, we supposed that there are some book data collected from internet.
 
 ```php
 $books = [
@@ -55,39 +55,18 @@ $rule = new Rule(function() {
 
 ```php
 use Pider\Prepost\Data\Rule;
-$books = [
-    [ 
-        'name'=>'Harry Potter and the Sorcerer\'s Stone',
-        'author'=> 'Jack Thorne, John Tiffany, J.K. Rowling',
-        'price' => '177.40 RMB'
-    ],
-    [
-        'Harry Potter and the Cursed Child – Parts I & II',
-        'author'=> 'Jack Thorne, John Tiffany, J.K. Rowling',
-        'price' => '169.00 RMB'
-    ],
-    [
-        'name'=>'Disney Princess Snow White',
-        'author'=>'Kathryn Harper',
-        'price' => '62.00 RMB'
-    ],
-    [
-        'name'=>Shortest History of Europe',
-        'author'=>'John Hirst',
-        'price'=> '119.00 RMB'
-    ]
-];
 
-$BookCategoryFilter = new Rule(function($books) {
+$BookNameRule = new Rule(function($books) {
         if ($books['name'] == 'Harry Potter and the Sorcerer\'s Stone') {
            return false;
         }
         return true;
      });
 ```
+&ensp;&ensp;&ensp;&ensp; Code above define a `Rule` that accept all book data except the book, name of which is `Harry Potter and the Sorcerer\'s Stone`.
 
 ### Throttle
-&ensp;&ensp;&ensp;&ensp;
+&ensp;&ensp;&ensp;&ensp; `Throttle`
 
 ### Absorber
 &ensp;&ensp;&enps;&ensp; `Absorber` furnishes a data sinking operation.For analyzing, some information should be deserted which may not match your requirements are also essential occasionally. You may want to filter and collect these data, then stored to somewhere, rather than just ditch them anyway.
