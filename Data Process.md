@@ -93,11 +93,32 @@ $BookNameThrottle = new Throttle(function($book) {
 
 
 ### Absorber
-&ensp;&ensp;&enps;&ensp; `Absorber` furnishes a data sinking operation.For analyzing, some information should be deserted which may not match your requirements are also essential occasionally. You may want to filter and collect these data, then stored to somewhere, rather than just ditch them anyway.
+&ensp;&ensp;&ensp;&ensp; `Absorber` furnishes a data sinking operation.For analyzing, some information should be deserted which may not match your requirements are also essential occasionally. You may want to filter and collect these data, then stored to somewhere, rather than just ditch them anyway.
 
-#### Create an `Absorber`
++ Format
 
 ```php
+use Pider\Prepost\Data\Absorber;
+
+//define as a normal class
+class BookNameAbsorber extends Absorber {
+    public function react(array $data, Pore $pore): array {
+        //your logic and array must be returned
+    }
+}
+
+//define as a anonymouse class
+$BookNameAbsorber  = new class() extends Absorber {
+    public function absorb(array $data, Pore $pore):array {
+        //your logic and array must be returned
+    }
+}
+```
+
++ Create an `Absorber`
+
+```php
+
 ```
 ### Reaction
 

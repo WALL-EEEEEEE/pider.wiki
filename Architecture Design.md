@@ -19,7 +19,7 @@
 
 ###### ActivedCarbon
 
-&ensp;&ensp;&ensp;&ensp; [ActievedCarbon]() component is little same as [Item](https://docs.scrapy.org/en/latest/topics/items.html) , [ItemLoader](https://docs.scrapy.org/en/latest/topics/loaders.html) and  [ItemPipeline](https://docs.scrapy.org/en/latest/topics/item-pipeline.html) in [Scrapy](https://docs.scrapy.org/en/latest/), but it supplies more functionalities.It finally purposes to offer a complete mechanism for data cleaning. 
+&ensp;&ensp;&ensp;&ensp; [ActievedCarbon](https://github.com/duanqiaobb/pider/wiki/Data%20Process) component is little same as [Item](https://docs.scrapy.org/en/latest/topics/items.html) , [ItemLoader](https://docs.scrapy.org/en/latest/topics/loaders.html) and  [ItemPipeline](https://docs.scrapy.org/en/latest/topics/item-pipeline.html) in [Scrapy](https://docs.scrapy.org/en/latest/), but it supplies more functionalities.It finally purposes to offer a complete mechanism for data cleaning. 
 
 ![ActivedCarbon](images/Architecture-ActivedCarbon.png)
 
