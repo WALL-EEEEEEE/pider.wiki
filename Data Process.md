@@ -285,7 +285,7 @@ class GrapeWineNamePore extends Pore {
 ### ActivedCarbon
 &ensp;&ensp;&ensp;&ensp; `ActviedCarbon` is a container of `Pore`'s.
 
-```
+```php
 use Pider\Prepost\Data\Pore;
 use Pider\Prepost\Data\ActivedCarbon;
 
@@ -305,10 +305,50 @@ class BookActivedCarbon extends ActivedCarbon {
 
 
 ### Used with `Pider`
-&ensp;&ensp;&ensp;&ensp; `Pider` allows users to extends framework by defining their own 
-components.
+&ensp;&ensp;&ensp;&ensp; `Pider` allows users to extend framework by defining their own 
+components. All components locate in `ProjectRoot/Components`. You can integrates your tailored `ActivedCarbon` in this way. For example:
 
++ Create `BookActivedCarbon` component
+
+```php
+Component/
+`-- Preprocess
+    `-- Book
+        |-- BookNamePore.php
+        |-- BookAuthorPore.php
+        |-- BookPricePore.php
+        |-- BookActivedCarbon.php
 ```
+
++ Use it with `Pider`
+
+```shell
+touch examples/BookSpider.php
+```
+
+```php
+use Pider\Spider;
+use Pider\Http\Request;
+use Pider\Http\Response;
+use Preprocess\Book\BookActivedCarbon;
+
+class BookSpider extends Spider {
+        
+    public function parse(Response $response) {
+        //your crawler code
+        ...
+        $books = ...; // the data your crawled
+        $book_clean = (new BookActivedCarbon($books))();
+        var_dump($book_clean);
+    }
+}
+```
+
++ Run it
+
+```shell
+../pider examples/BookSpider;
+
 ```
 
 
