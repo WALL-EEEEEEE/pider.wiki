@@ -259,6 +259,7 @@ class BookNamePore extends Pore {
         //actions defined
         ...
         ...
+        //associated array must be returned
         return [
             'absorber'=> [$absorber1,$absorber2], 
             'reaction'=> [$reaction1,$reaction2],
@@ -268,6 +269,8 @@ class BookNamePore extends Pore {
 }
 ```
 
++ Create a `Pore`
+
 ```php
 use Pider\Prepost\Data\Pore;
 use Pider\Prepost\Data\Rule;
@@ -275,7 +278,7 @@ use Pider\Prepost\Data\Throttle;
 use Pider\Prepost\Data\Reaction;
 use Pider\Prepost\Data\Filter;
 
-class GrapeWineNamePore extends Pore {
+class BookNamePore extends Pore {
     protected function selfFeatures():array {
     }
 }
@@ -284,6 +287,29 @@ class GrapeWineNamePore extends Pore {
 
 ### ActivedCarbon
 &ensp;&ensp;&ensp;&ensp; `ActviedCarbon` is a container of `Pore`'s.
+
++ Format
+
+```php
+use Pider\Prepost\Data\Pore;
+use Pider\Prepost\Data\ActivedCarbon;
+
+class BookActivedCarbon extends ActivedCarbon {
+    /**
+     * Define several pores 
+     */
+    protected function selfPores():array {
+        $pores = [
+            new Pore1(),
+            new Pore2(),
+            new Pore3()
+        ];
+        //a pore array must be returned
+        return $pores;
+}
+```
+
++ Create a `ActivedCarbon`
 
 ```php
 use Pider\Prepost\Data\Pore;
@@ -301,8 +327,8 @@ class BookActivedCarbon extends ActivedCarbon {
         ];
         return $pores;
 }
-```
 
+```
 
 ### Used with `Pider`
 &ensp;&ensp;&ensp;&ensp; `Pider` allows users to extend framework by defining their own 
