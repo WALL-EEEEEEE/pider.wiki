@@ -110,7 +110,7 @@ class BookNameAbsorber extends Absorber {
 $BooknameAbsorber = new BookNameAbsorber($rule);
 
 //define and use as an anonymouse class 
-$BookNameAbsorber  = new class($rule) extends Absorber {
+$BookNameAbsorber  = new class(Rule $rule) extends Absorber {
     public function absorb(array $data, Pore $pore):array {
         //your logic and array must be returned
     }
@@ -146,6 +146,55 @@ $BookNameAbsorber  = new class($rule) extends Absorber {
 &ensp;&ensp;&ensp;&ensp; `BookNameAbsorber`created above, will store info of book,name of which is `Harry Potter and the Sorcerer\'s Stone` in  `json` format.
 
 ### Reaction
+&ensp;&ensp;&ensp;&ensp; `Reaction` is used for transforming information. During data processing, Data transformation is a very prevalent case. Massive chunks of
+data which don't match standard are unavoidable to be converted interminally.
+
++ Format
+
+```php
+use Pider\Prepost\Data\Reaction;
+
+//define as normal class
+class BookNameReaction extends Reaction {
+    public function react(array $data, Pore $pore): array {
+        //transformation you defined
+    }
+}
+//define as anonymouse class
+
+$BookNameReaction = new class(Throttle $throttle) extends Reaction {
+    public function react(array $data, Pore $pore): array {
+       //transfromation you defined
+    }
+}
+```
+
++ Create a `Reaction`
+
+```php
+use Pider\Prepost\Data\Throttle;
+$BookNameThrottle = new Throttle(function($book) {
+        if ($books['name'] == 'Harry Potter and the Sorcerer\'s Stone') {
+            return [];
+        }
+        return ['name'=> $books['name']];
+});
+//use as a normal class
+class BookNameReaction extends Reaction {
+    public function react(array $data, Pore $pore): array {
+        return ['NAME'=> strtoupper($data['name'])]
+    }
+}
+$BookNameReaction = new BookNameReaction($BookNameThrottle);
+
+//use as anonymouse class
+$BookNameReaction =  new class($BookNameThrottle) extends Reaction {
+    public function react(array $data, Pore $pore): array {
+        return ['NAME'=> strtoupper($data['name'])]
+    }
+}
+```
+&ensp;&ensp;&ensp;&ensp; All operations performed by `BookNameReaction` captialize the name of `Harry Potter and the Sorcerer\'s Stone` book. 
 
 ### Filter
 
