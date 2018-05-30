@@ -198,8 +198,57 @@ $BookNameReaction =  new class($BookNameThrottle) extends Reaction {
 
 ### Filter
 
+&ensp;&ensp;&ensp;&ensp; `Filter` has similar function with `Absorber`,besides it doesn't concern data sifted. 
+
++ Format
+
+```php
+use Pider\Prepost\Data\Filter;
+
+//use as normal class
+class BookNameFilter extends Filter {
+    public function filter(array $data, Pore $pore):bool{
+        //filter operation performed
+    } 
+}
+
+//use as anonymouse class
+$BookNameFilter = new class(Throttle| Rule $rule ) extends {
+    public function filter(array $data, Pore $pore): bool {
+       //filter operation performed
+    }
+}
+```
+&ensp;&ensp;&ensp;&ensp; Detail operation is proceeded by `filter()` method attached to `Filter` class. `filter()` method accepts data through a `Rule` and a `Pore` instance as parameters,and `bool` is returned.
+
++ Create a `Filter`
+
+```php
+use Pider\Prepost\Data\Throttle;
+use Pider\Prepost\Data\Filter;
+
+$BookNameThrottle = new Throttle(function($book) {
+        if ($books['name'] == 'Harry Potter and the Sorcerer\'s Stone') {
+            return [];
+        }
+        return ['name'=> $books['name']];
+});
+
+class BookNameFilter extends Filter {
+    public function filter(array $data, Pore $pore) {
+        if (empty($data)) {
+            return false;
+        }
+        return true;
+    }
+}
+
+```
+
+&ensp;&ensp;&ensp;&ensp; As defined in the `BookNameFilter`, the book `Harry Poter and Sorcerer\'s Store` will be ignored in following processes.
 
 ### Pore
+&ensp;&ensp;&ensp;&ensp; `Pore` can be considered as a collection of `Action`s, which is one  of `Absorber`, `Reaction` or `Filter`.
 
 ### ActivedCarbon
 
