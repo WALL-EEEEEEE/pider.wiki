@@ -242,7 +242,6 @@ class BookNameFilter extends Filter {
         return true;
     }
 }
-
 ```
 
 &ensp;&ensp;&ensp;&ensp; As defined in the `BookNameFilter`, the book `Harry Poter and Sorcerer\'s Store` will be ignored in following processes.
@@ -251,7 +250,7 @@ class BookNameFilter extends Filter {
 &ensp;&ensp;&ensp;&ensp; `Pore` can be considered as a collection of `Action`s, which is one  of `Absorber`, `Reaction` or `Filter`.
 
 + Format
-&ensp;&ensp;&ensp;&ensp; All `Action` must be defined at `Pore.selfFeatures()` method and return as an associated array.
+&ensp;&ensp;&ensp;&ensp; All `Action` must be defined inside `Pore.selfFeatures()` method and return as an associated array.
 
 ```php
 
@@ -280,6 +279,18 @@ use Pider\Prepost\Data\Filter;
 
 class BookNamePore extends Pore {
     protected function selfFeatures():array {
+        $BookNameThrottle = new Throttle(function($book) {
+                if ($books['name'] == 'Harry Potter and the Sorcerer\'s Stone') {
+                return [];
+                }
+                return ['name'=> $books['name']];
+        });
+        $BookNameReaction =  new class($BookNameThrottle) extends Reaction {
+            public function react(array $data, Pore $pore): array {
+                return ['NAME'=> strtoupper($data['name'])]
+            }
+        }
+        return ['reaction'=> [$BookNameReaction],'absorber'=> [], 'filter'=>[]];
     }
 }
 
@@ -327,6 +338,7 @@ class BookActivedCarbon extends ActivedCarbon {
             new BookPricePore()
         ];
         return $pores;
+    }
 }
 
 ```
@@ -377,6 +389,3 @@ class BookSpider extends Spider {
 ../pider examples/BookSpider;
 
 ```
-
-
-
