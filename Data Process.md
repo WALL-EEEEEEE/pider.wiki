@@ -251,6 +251,7 @@ class BookNameFilter extends Filter {
 &ensp;&ensp;&ensp;&ensp; `Pore` can be considered as a collection of `Action`s, which is one  of `Absorber`, `Reaction` or `Filter`.
 
 + Format
+&ensp;&ensp;&ensp;&ensp; All `Action` must be defined at `Pore.selfFeatures()` method and return as an associated array.
 
 ```php
 
@@ -268,7 +269,6 @@ class BookNamePore extends Pore {
     }
 }
 ```
-
 + Create a `Pore`
 
 ```php
@@ -289,6 +289,7 @@ class BookNamePore extends Pore {
 &ensp;&ensp;&ensp;&ensp; `ActviedCarbon` is a container of `Pore`'s.
 
 + Format
+&ensp;&ensp;&ensp;&ensp; All `Pore`s should be set in `ActivedCarbon.selfPores()` and dispensed as an `Pore` array.
 
 ```php
 use Pider\Prepost\Data\Pore;
@@ -321,9 +322,9 @@ class BookActivedCarbon extends ActivedCarbon {
      */
     protected function selfPores():array {
         $pores = [
-            new Pore1(),
-            new Pore2(),
-            new Pore3()
+            new BookNamePore(),
+            new BookAuthorPore(),
+            new BookPricePore()
         ];
         return $pores;
 }
