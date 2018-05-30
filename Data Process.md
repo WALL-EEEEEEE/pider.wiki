@@ -250,7 +250,66 @@ class BookNameFilter extends Filter {
 ### Pore
 &ensp;&ensp;&ensp;&ensp; `Pore` can be considered as a collection of `Action`s, which is one  of `Absorber`, `Reaction` or `Filter`.
 
++ Format
+
+```php
+
+class BookNamePore extends Pore {
+    public function selfFeatures():array {
+        //actions defined
+        ...
+        ...
+        return [
+            'absorber'=> [$absorber1,$absorber2], 
+            'reaction'=> [$reaction1,$reaction2],
+            'filter'=>   [$filter1,$filter2]
+        ];
+    }
+}
+```
+
+```php
+use Pider\Prepost\Data\Pore;
+use Pider\Prepost\Data\Rule;
+use Pider\Prepost\Data\Throttle;
+use Pider\Prepost\Data\Reaction;
+use Pider\Prepost\Data\Filter;
+
+class GrapeWineNamePore extends Pore {
+    protected function selfFeatures():array {
+    }
+}
+
+```
+
 ### ActivedCarbon
+&ensp;&ensp;&ensp;&ensp; `ActviedCarbon` is a container of `Pore`'s.
+
+```
+use Pider\Prepost\Data\Pore;
+use Pider\Prepost\Data\ActivedCarbon;
+
+class BookActivedCarbon extends ActivedCarbon {
+    /**
+     * Define several pores 
+     */
+    protected function selfPores():array {
+        $pores = [
+            new Pore1(),
+            new Pore2(),
+            new Pore3()
+        ];
+        return $pores;
+}
+```
+
+
+### Used with `Pider`
+&ensp;&ensp;&ensp;&ensp; `Pider` allows users to extends framework by defining their own 
+components.
+
+```
+```
 
 
 
