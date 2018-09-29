@@ -1,30 +1,33 @@
 # Command Line
 
-&ensp;&ensp;&ensp;&ensp; `Command Line` in `Pider` is still very crude. And it still has a long way to go.
-
-<span>All command line tools are available in `src/bin` floder. To use it conviently, you can link them to your project root.(`ln -sf src/bin ./`)</span>
-
-```shell
-
-ls -la src\bin
-
-total 16
-drwxrwxrwx  2 root root 4096 Apr 19 11:47 .
-drwxrwxrwx 18 root root 4096 May 11 06:42 ..
--rwxrwxrwx  1 root root 1334 Apr 19 11:49 pider
--rwxrwxrwx  1 root root   80 Apr 19 11:41 piderd
-```
+&ensp;&ensp;&ensp;&ensp; `pider` framework shipped with serveral commands for multiple purposes and each one accepts a different set of arguments and options.
 
 ### `pider`
-&ensp;&ensp;&ensp;&ensp; `pider` command under `src/bin` is used to manage and run `Spider`(for data-crawle) or `Digest` (for data-process).
+
+&ensp;&ensp;&ensp;&ensp; `pider` command  is used to manage spiders.
 
 ```shell
-./pider
+[root@41f16764df90 pider]# ./pider 
 
-pider [option] [classname]
-   Run a pider...
-   [option]
-      --digest  digest-name run a data process
+.______    __   _______   _______ .______      
+|   _  \  |  | |       \ |   ____||   _  \     
+|  |_)  | |  | |  .--.  ||  |__   |  |_)  |    
+|   ___/  |  | |  |  |  ||   __|  |      /     
+|  |      |  | |  '--'  ||  |____ |  |\  \----.
+| _|      |__| |_______/ |_______|| _| `._____|
+Usage:
+ ./pider [command]
+
+Description:
+ Project tools for pider
+
+Available commands:
+ help
+ list
+ crawl
+ runspider
+ rundigest
+ checkurl
 ```
 
 + Spider
