@@ -8,7 +8,7 @@
 1. `src/Config/config.php` (framework wide)
 2. `Config/config.php` (inside a `Pider` project's root)
 
-Settings from these files are merged in the listed order of preference. Project configurations in the gut of `Config/config.php` have higher priority than framework wide configurations(`src/Config/config.php`). It's recommended that configurations of framework is just for default behavior and don't be modified, but configurations of project can be adjust for each project requirement.
+Settings from these files are merged in the listed order of preference.The project configurations in the gut of `Config/config.php` have higher priority than the framework wide configurations(`src/Config/config.php`). It's recommended that configurations of framework is just for default behaviors and can't be modified unneccessarily, but configurations of project can be adjust for each project requirement.
 
 ### Using the `pider` tool
 
