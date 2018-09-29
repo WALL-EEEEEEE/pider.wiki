@@ -129,8 +129,6 @@ All Available Spiders:
 &ensp;&ensp;&ensp;&ensp;
 
 ```shell
-./pider checkurl http://www.example.com
-
 [root@41f16764df90 pider]# ./pider checkurl  http://www.example.com
 URL:
 
