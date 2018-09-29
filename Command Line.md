@@ -1,6 +1,14 @@
 # Command Line
 
-&ensp;&ensp;&ensp;&ensp; `pider` framework shipped with serveral commands for multiple purposes and each one accepts a different set of arguments and options.
+&ensp;&ensp;&ensp;&ensp; `Pider` framework shipped with serveral commands for multiple purposes and each one accepts a different set of arguments and options.
+
+### Configuration settings
+&ensp;&ensp;&ensp;&ensp; A lot default behaviors in `Pider` framework are controlled by configurations. `Pider` adopts the php array style configurations. 
+
+1. `src/Config/config.php` (framework wide)
+2. `Config/config.php` (inside a `Pider` project's root)
+
+Settings from these files are merged in the listed order of preference. Project configurations in the gut of `Config/config.php` have higher priority than framework wide configurations(`src/Config/config.php`). It's recommended that configurations of framework is just for default behavior and don't be modified, but configurations of project can be adjust for each project requirement.
 
 ### Using the `pider` tool
 
