@@ -130,6 +130,15 @@ All Available Spiders:
 
 ```shell
 ./pider checkurl http://www.example.com
+
+[root@41f16764df90 pider]# ./pider checkurl  http://www.example.com
+URL:
+
+ http://www.example.com
+
+Available spiders:
+
+ * ExampleSpider
 ```
 
 #### Crawling a url
