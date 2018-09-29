@@ -78,3 +78,68 @@ Options:
   -n, --no-interaction       Do not ask any interactive question
   -v|vv|vvv, --verbose       Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
 ```
+
+#### Listing all spiders
+
+&ensp;&ensp;&ensp;&ensp; Spiders locate in `spiders` of your project root directory by default, and you can change the default behavior on configuration.
+
+```shell
+[root@41f16764df90 pider]# ls -la
+rwxr-xr-x  1 root root    15 Sep 12 12:07 console -> src/bin/console
+drwxr-xr-x  3 root root    96 Sep 11 09:41 doc
+-rwxr-xr-x  1 root root 11902 Sep 11 11:56 install.sh
+lrwxrwxrwx  1 root root    14 Sep 13 11:19 pider -> src/bin/pider2
+lrwxrwxrwx  1 root root    14 Sep 12 07:24 piderd -> src/bin/piderd
+drwxr-xr-x  3 root root    96 Sep 11 11:51 setup
+drwxr-xr-x  4 root root   128 Sep 27 08:29 spiders
+drwxr-xr-x 27 root root   864 Sep 21 06:36 src
+```
+
+```shell
+[root@41f16764df90 pider]# ls -la spiders/
+total 4
+drwxr-xr-x  4 root root 128 Sep 27 08:29 .
+drwxr-xr-x 29 root root 928 Sep 28 10:27 ..
+-rw-r--r--  1 root root   0 Sep 11 09:41 .spdierignores
+-rw-r--r--  1 root root 558 Sep 27 08:29 ExampleSpider.php
+```
+
+```shell
+[root@41f16764df90 pider]# ./pider list
+All Available Spiders:
+
+ * ExampleSpider
+```
+
+#### Running a spider
+&ensp;&ensp;&ensp;&ensp;
+
++ with just a spider name
+
+```shell
+./pider runspdier ExampleSpider 
+```
++ with specified spider path
+
+```shell
+./pider runspider spiders/ExampleSpider.php
+```
+
+#### Checking spiders with url
+&ensp;&ensp;&ensp;&ensp;
+
+```shell
+./pider checkurl http://www.example.com
+```
+
+#### Crawling a url
+
+```shell
+./pider crawl http://www.example.com
+```
+
+#### Crawling with a file containing a bunch of urls
+
+```shell
+./pider crawl -f /path/to/file
+```
