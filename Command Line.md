@@ -2,9 +2,10 @@
 
 &ensp;&ensp;&ensp;&ensp; `pider` framework shipped with serveral commands for multiple purposes and each one accepts a different set of arguments and options.
 
-### `pider`
+### Using the `pider` tool
 
-&ensp;&ensp;&ensp;&ensp; `pider` command  is used to manage spiders.
+&ensp;&ensp;&ensp;&ensp; You can start by runing the `pider`  tool with no arguments and it will print some usage help and the available commands.
+
 
 ```shell
 [root@41f16764df90 pider]# ./pider 
@@ -29,22 +30,3 @@ Available commands:
  rundigest
  checkurl
 ```
-
-+ Spider
-
-1. run a spider
-
-```shell
-# ./pider *.php(path of your spider instance class)
-./pider examples/public/BasicSpider.php
-```
-+ Digest
-
-1. run a digest
-
-```shell
-./pider --digest  *.php(path of your digest instance class)
-```
-
-### `piderd`
-&ensp;&ensp;&ensp;&ensp; Command `pider` is available for distributed management.
